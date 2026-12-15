@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8fc" />
+    <title>StudyPilot · Weekly planner</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/buddy.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/buddy.svg" width="44" alt="" />StudyPilot
+      </div>
+      <nav>
+        <button data-page="week" class="active">My week</button
+        ><button data-page="tasks">Assignments</button
+        ><button data-page="agents">Agent review</button>
+      </nav>
+      <button id="profile">My settings</button>
+    </header>
+    <main>
+      <div id="message" role="status"></div>
+      <div class="row welcome">
+        <div>
+          <div class="eyebrow" id="dates"></div>
+          <h1 id="hello">Planning your week…</h1>
+        </div>
+        <div class="row">
+          <button id="settings">Availability</button
+          ><button id="block">＋ Block time</button
+          ><button id="add" class="primary">＋ Assignment</button>
+        </div>
+      </div>
+      <div id="workspace" hidden>
+        <section id="week">
+          <div class="layout">
+            <article id="calendar"></article>
+            <aside>
+              <article id="focus"></article>
+              <article id="progress"></article>
+              <article id="phone"></article>
+            </aside>
+          </div>
+        </section>
+        <section id="tasks" hidden><article id="list"></article></section>
+        <section id="agents" hidden><article id="review"></article></section>
+        <div id="foot" class="row"></div>
+      </div>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <div class="row">
+          <h2 id="title"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="err" role="alert"></p>
+        <div class="row">
+          <button type="button" id="remove" class="danger">Remove</button
+          ><button id="save" class="primary">Save &amp; replan</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

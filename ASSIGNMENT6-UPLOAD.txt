@@ -1,6 +1,0 @@
-ASSIGNMENT 6 - MATCHING ORIGINAL SITE STYLE
-
-Extract this ZIP and upload its contents to your auto-insights GitHub repository using Add file > Upload files. Commit changes. Replace assignment6.html and upload the assignment6_figures folder and script. The homepage is not included in this style-fix package.
-
-After deployment, refresh with Ctrl+Shift+R:
-https://rarecarson-png.github.io/auto-insights/assignment6.html

@@ -1,0 +1,617 @@
+{
+  "checks": [
+    "revision",
+    "cap",
+    "protected days",
+    "partial progress",
+    "badLimit",
+    "badFocus",
+    "badDays",
+    "badTasks",
+    "badBlocks",
+    "edit 0",
+    "edit 1",
+    "edit 2",
+    "edit 3",
+    "edit 4",
+    "edit 5",
+    "edit 6",
+    "edit 7",
+    "edit 8",
+    "edit 9",
+    "HTTP 200",
+    "HTTP 400",
+    "HTTP 400"
+  ],
+  "edits": [
+    {
+      "i": 0,
+      "errors": [
+        "Protected time"
+      ]
+    },
+    {
+      "i": 1,
+      "errors": [
+        "Protected time"
+      ]
+    },
+    {
+      "i": 2,
+      "errors": [
+        "Protected time"
+      ]
+    },
+    {
+      "i": 3,
+      "errors": [
+        "Protected time"
+      ]
+    },
+    {
+      "i": 4,
+      "errors": [
+        "Protected time"
+      ]
+    },
+    {
+      "i": 5,
+      "errors": []
+    },
+    {
+      "i": 6,
+      "errors": []
+    },
+    {
+      "i": 7,
+      "errors": []
+    },
+    {
+      "i": 8,
+      "errors": []
+    },
+    {
+      "i": 9,
+      "errors": []
+    }
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "type": "ordinary",
+      "requested": 630,
+      "before": 145,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 1,
+      "type": "ordinary",
+      "requested": 615,
+      "before": 115,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 2,
+      "type": "ordinary",
+      "requested": 615,
+      "before": 135,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 3,
+      "type": "ordinary",
+      "requested": 645,
+      "before": 135,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 4,
+      "type": "ordinary",
+      "requested": 600,
+      "before": 70,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 5,
+      "type": "ordinary",
+      "requested": 705,
+      "before": 120,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 6,
+      "type": "ordinary",
+      "requested": 660,
+      "before": 0,
+      "after": 0,
+      "rounds": 0
+    },
+    {
+      "i": 7,
+      "type": "ordinary",
+      "requested": 465,
+      "before": 60,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 8,
+      "type": "ordinary",
+      "requested": 660,
+      "before": 145,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 9,
+      "type": "ordinary",
+      "requested": 585,
+      "before": 0,
+      "after": 0,
+      "rounds": 0
+    },
+    {
+      "i": 10,
+      "type": "fragmented",
+      "requested": 675,
+      "before": 675,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 11,
+      "type": "fragmented",
+      "requested": 465,
+      "before": 465,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 12,
+      "type": "fragmented",
+      "requested": 630,
+      "before": 630,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 13,
+      "type": "fragmented",
+      "requested": 570,
+      "before": 570,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 14,
+      "type": "fragmented",
+      "requested": 675,
+      "before": 675,
+      "after": 30,
+      "rounds": 3
+    },
+    {
+      "i": 15,
+      "type": "fragmented",
+      "requested": 450,
+      "before": 450,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 16,
+      "type": "fragmented",
+      "requested": 525,
+      "before": 525,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 17,
+      "type": "fragmented",
+      "requested": 660,
+      "before": 660,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 18,
+      "type": "fragmented",
+      "requested": 480,
+      "before": 480,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 19,
+      "type": "fragmented",
+      "requested": 690,
+      "before": 690,
+      "after": 0,
+      "rounds": 1
+    },
+    {
+      "i": 20,
+      "type": "overloaded",
+      "requested": 1245,
+      "before": 760,
+      "after": 645,
+      "rounds": 3
+    },
+    {
+      "i": 21,
+      "type": "overloaded",
+      "requested": 1155,
+      "before": 660,
+      "after": 555,
+      "rounds": 3
+    },
+    {
+      "i": 22,
+      "type": "overloaded",
+      "requested": 1215,
+      "before": 680,
+      "after": 615,
+      "rounds": 3
+    },
+    {
+      "i": 23,
+      "type": "overloaded",
+      "requested": 1230,
+      "before": 745,
+      "after": 630,
+      "rounds": 3
+    },
+    {
+      "i": 24,
+      "type": "overloaded",
+      "requested": 1110,
+      "before": 640,
+      "after": 510,
+      "rounds": 3
+    },
+    {
+      "i": 25,
+      "type": "overloaded",
+      "requested": 1110,
+      "before": 580,
+      "after": 510,
+      "rounds": 3
+    },
+    {
+      "i": 26,
+      "type": "overloaded",
+      "requested": 1110,
+      "before": 600,
+      "after": 510,
+      "rounds": 3
+    },
+    {
+      "i": 27,
+      "type": "overloaded",
+      "requested": 1185,
+      "before": 675,
+      "after": 585,
+      "rounds": 3
+    },
+    {
+      "i": 28,
+      "type": "overloaded",
+      "requested": 1215,
+      "before": 735,
+      "after": 615,
+      "rounds": 3
+    },
+    {
+      "i": 29,
+      "type": "overloaded",
+      "requested": 960,
+      "before": 460,
+      "after": 360,
+      "rounds": 3
+    }
+  ],
+  "totals": [
+    {
+      "type": "ordinary",
+      "requested": 6180,
+      "before": 925,
+      "after": 0,
+      "oldComplete": 2,
+      "newComplete": 10
+    },
+    {
+      "type": "fragmented",
+      "requested": 5820,
+      "before": 5820,
+      "after": 30,
+      "oldComplete": 0,
+      "newComplete": 9
+    },
+    {
+      "type": "overloaded",
+      "requested": 11535,
+      "before": 6535,
+      "after": 5535,
+      "oldComplete": 0,
+      "newComplete": 0
+    },
+    {
+      "type": "all",
+      "requested": 23535,
+      "before": 13280,
+      "after": 5565,
+      "oldComplete": 2,
+      "newComplete": 19
+    }
+  ],
+  "trace": {
+    "versions": [
+      {
+        "who": "Draft",
+        "sessions": [
+          {
+            "task": 1,
+            "day": 0,
+            "start": 540,
+            "end": 600
+          },
+          {
+            "task": 1,
+            "day": 0,
+            "start": 720,
+            "end": 780
+          }
+        ],
+        "audit": {
+          "left": [
+            60,
+            0
+          ],
+          "load": [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "missing": 60,
+          "preferred": 120,
+          "score": [
+            0,
+            60,
+            60,
+            -120,
+            2
+          ]
+        },
+        "kept": true
+      },
+      {
+        "who": "Deadline",
+        "sessions": [
+          {
+            "task": 0,
+            "day": 0,
+            "start": 540,
+            "end": 600
+          },
+          {
+            "task": 1,
+            "day": 0,
+            "start": 720,
+            "end": 780
+          },
+          {
+            "task": 1,
+            "day": 1,
+            "start": 540,
+            "end": 600
+          }
+        ],
+        "audit": {
+          "left": [
+            0,
+            0
+          ],
+          "load": [
+            120,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "missing": 0,
+          "preferred": 180,
+          "score": [
+            0,
+            0,
+            0,
+            -180,
+            3
+          ]
+        },
+        "kept": true
+      }
+    ],
+    "bestIndex": 1,
+    "events": [
+      {
+        "from": "Intake",
+        "to": "Planner",
+        "tool": "subtractBlocks",
+        "input": {
+          "blocks": 1,
+          "need": [
+            60,
+            120
+          ]
+        },
+        "output": {
+          "windows": 7,
+          "minutes": 3120
+        }
+      },
+      {
+        "from": "Planner",
+        "to": "Reviewer",
+        "tool": "searchSlots",
+        "input": {
+          "strategy": "Draft",
+          "remaining": [
+            60,
+            120
+          ]
+        },
+        "output": {
+          "probes": 9,
+          "sessions": 2,
+          "placements": [
+            {
+              "task": 1,
+              "day": 0,
+              "start": 540,
+              "end": 600
+            },
+            {
+              "task": 1,
+              "day": 0,
+              "start": 720,
+              "end": 780
+            }
+          ]
+        }
+      },
+      {
+        "from": "Reviewer",
+        "to": "Planner",
+        "tool": "checkConstraints",
+        "input": {
+          "round": 0,
+          "placements": 2
+        },
+        "output": {
+          "errors": [],
+          "missing": 60,
+          "remaining": [
+            60,
+            0
+          ],
+          "preferred": 120,
+          "kept": true
+        }
+      },
+      {
+        "from": "Planner",
+        "to": "Deadline",
+        "tool": "selectSpecialist",
+        "input": {
+          "features": [
+            1,
+            0.1,
+            0.1,
+            0,
+            0.07142857142857142,
+            0.3333333333333333
+          ],
+          "alreadyTried": [
+            "Draft"
+          ]
+        },
+        "output": {
+          "recoveryProbability": 0.22438681451661713,
+          "next": "Deadline",
+          "unplaced": [
+            60,
+            0
+          ]
+        }
+      },
+      {
+        "from": "Deadline",
+        "to": "Reviewer",
+        "tool": "searchSlots",
+        "input": {
+          "strategy": "Deadline",
+          "remaining": [
+            60,
+            0
+          ]
+        },
+        "output": {
+          "probes": 4,
+          "sessions": 3,
+          "placements": [
+            {
+              "task": 0,
+              "day": 0,
+              "start": 540,
+              "end": 600
+            },
+            {
+              "task": 1,
+              "day": 0,
+              "start": 720,
+              "end": 780
+            },
+            {
+              "task": 1,
+              "day": 1,
+              "start": 540,
+              "end": 600
+            }
+          ]
+        }
+      },
+      {
+        "from": "Reviewer",
+        "to": "Coach",
+        "tool": "checkConstraints",
+        "input": {
+          "round": 1,
+          "placements": 3
+        },
+        "output": {
+          "errors": [],
+          "missing": 0,
+          "remaining": [
+            0,
+            0
+          ],
+          "preferred": 180,
+          "kept": true
+        }
+      },
+      {
+        "from": "Coach",
+        "to": "Student",
+        "tool": "summarize",
+        "input": {
+          "bestIndex": 1,
+          "left": [
+            0,
+            0
+          ]
+        },
+        "output": {
+          "reason": "All goals met",
+          "explanation": "All remaining work fits your preferred hours and deadlines."
+        }
+      }
+    ],
+    "reason": "All goals met",
+    "explanation": "All remaining work fits your preferred hours and deadlines."
+  }
+}

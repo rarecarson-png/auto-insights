@@ -1,0 +1,97 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{StudyPilot 3.0: Revising Weekly Study Plans Without Sacrificing Protected Time}
+\author{\IEEEauthorblockN{Carson Davis}\IEEEauthorblockA{Kean University, Union, NJ, USA}}
+\begin{document}
+\maketitle
+\begin{abstract}
+StudyPilot schedules coursework around classes, jobs and personal time. A reviewer checks a proposed schedule and sends unfinished work to specialized planning agents. A trained classifier helps choose which search to try first. The system records the calls and exposes each version before approval. Across 30 synthetic weeks, the final planner placed every requested minute in 19 cases, compared with two for the recovered midterm planner. Unscheduled time fell from 13,280 to 5,565 minutes. Neither version completely scheduled any of the ten overloaded cases. The experiment measures scheduling feasibility on these inputs. It does not measure student learning.
+\end{abstract}
+\begin{IEEEkeywords}multi-agent planning, deadline scheduling, human oversight, reproducibility\end{IEEEkeywords}
+\section{Introduction}
+A student has 50 minutes before a quiz and a high-priority programming lab due later. Scheduling the lab first wastes the only window for quiz review. Simply asking the student to work through lunch undermines a personal commitment. StudyPilot treats protected free time as a hard constraint and shows what must move to accommodate an earlier deadline.
+
+The research question is whether a feedback loop and shorter study sessions can fit more coursework into the same seven days than the single-pass midterm scheduler. A second objective is inspectability. Students should be able to verify why a revision was attempted, what it changed and whether it satisfied the constraints.
+
+\noindent\textbf{Live application:} \url{https://studypilot-carson.vercel.app/}\\
+\textbf{Source:} StudyPilot-Project.zip and StudyPilot.bundle accompany this paper. Source archive and reproduction instructions accompany this submission; a standalone GitHub repository URL is not yet verified.
+\section{Design and Prior Work}
+CHAINS describes human oversight, structured handoffs and verifiable artifacts in collaborative research \cite{chains}. StudyPilot applies those ideas to a bounded scheduling task. It records inputs and decisions, compares candidate plans and requires human approval for calendar export. Its agents use classical search, a learned policy and rules. They share one JavaScript runtime and do not call a language model. The original StudyPilot 2.0 generator \cite{mid} scored tasks by priority, deadline proximity and fit. It ordinarily required a full focus interval unless the remaining assignment was shorter.
+
+\section{Architecture}
+The client accepts a week start, availability, daily limits, assignments, estimates, progress, preferred hours and blocked periods. The browser sends numbered labels and numeric constraints to a dependency-free Node.js HTTP endpoint on Vercel. A local precheck and fallback use the same engine. The backend returns the candidate schedules and tool trace. Names and personal labels stay in browser storage during ordinary planning. Timing patterns can still reveal routines.
+
+\begin{table}[ht]
+\caption{Agent decisions and recorded artifacts}
+\centering\small
+\begin{tabular}{p{.23\columnwidth}p{.65\columnwidth}}\hline
+Agent & Tool and handoff \\ \hline
+Intake & \texttt{subtractBlocks} computes gaps after commitments and current time. The planner receives usable windows.\\
+Planner & \texttt{searchSlots} builds the first draft. On feedback, \texttt{selectSpecialist} orders revision strategies.\\
+Reviewer & \texttt{checkConstraints} returns errors, remaining work and preference fit to the planner or coach.\\
+Specialists & Deadline, Recovery and Energy use different search rules and return placements to the reviewer.\\
+Coach & \texttt{summarize} explains residual work and stopping conditions before human review.\\ \hline
+\end{tabular}
+\end{table}
+
+For task $i$, requested work $w_i$ excludes already completed minutes. For proposed sessions $S_i$, the remaining work is
+\begin{equation}
+r_i=w_i-\sum_{s\in S_i}(\mathrm{end}_s-\mathrm{start}_s).
+\end{equation}
+The reviewer checks bounds, overlaps, minimum breaks, deadlines, protected periods, excess work, focus length and daily caps. Candidates are compared lexicographically by number of error categories, total remaining work, priority-weighted remaining work, negative preferred minutes and session count. Export requires zero errors and no unfinished minutes. A student move triggers another validation.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\columnwidth]{week.png}
+\caption{The sample week keeps lunch and game night separate from study sessions. The focus timer and approval controls are beside the calendar.}
+\end{figure}
+
+\section{Revision Policy}
+The initial draft orders tasks by priority and then deadline. Deadline search reverses that ordering. Recovery gives unfinished jobs precedence and orders them by remaining slack. Both can use partial windows of at least ten minutes, or a shorter final remainder. Energy search can prioritize evening availability. When a revision fails to improve the score, the planner retains the previous best result. Search stops after success, no open windows, exhaustion of strategies or a configurable cap of zero to three revisions. A missing placement indicates search failure to fit the work, not proof of mathematical impossibility.
+
+Training used 1,800 generated weeks with seed 780. The trainer compared Deadline and Recovery on the same draft. It retained 1,094 non-tied decisions, including 275 Recovery wins. Logistic regression used 50 passes over these examples. Features include unscheduled minutes, unfinished task count, short-window fraction, earliest unfinished deadline, mean unfinished priority and an intercept. For unfinished work a predicted Recovery probability above 0.5 gives that agent first choice. The policy changes search order. It cannot waive a constraint.
+
+\section{Observed Agent Cycle}
+In the deployed sample, the planner checked 67 candidates and left 50 minutes of quiz review unplaced. The reviewer passed that deficit back. The classifier returned about 0.23 for Recovery, routing the next call to Deadline. The specialist checked 42 candidates and placed quiz review at 9:00 a.m. The Java lab moved later. The reviewer found zero missing minutes and the coach returned the plan. Calendar dates follow the device clock, so sample counts may vary. The separate API example in the repository is a two-task fixture with a 60-minute deficit.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\columnwidth]{agents.png}
+\caption{Agent review exposes the first pass, the revision, tool names and recipients. Expanding a row shows recorded arguments and results.}
+\end{figure}
+
+\section{Evaluation}
+The benchmark uses the recovered midterm generator unchanged, with a field adapter for the break setting. Both versions receive the same dated tasks, daily caps, blocks, 50-minute focus preference and ten-minute breaks. Seed 332 generates ten ordinary, ten fragmented and ten overloaded weeks. The fragmented cases leave 35-minute gaps each hour. The overloaded cases concentrate twelve assignments into early deadlines. A complete week places every requested minute by its deadline. An actual completion by the student is outside this metric.
+
+\begin{table}[ht]
+\caption{Paired results. Missing values are total unscheduled minutes.}
+\centering\small
+\begin{tabular}{lrrrr}\hline
+ & \multicolumn{2}{c}{Complete weeks} & \multicolumn{2}{c}{Missing minutes}\\
+Group & 2.0 & 3.0 & 2.0 & 3.0\\ \hline
+Ordinary & 2 & 10 & 925 & 0\\
+Fragmented & 0 & 9 & 5,820 & 30\\
+Overloaded & 0 & 0 & 6,535 & 5,535\\ \hline
+All 30 & 2 & 19 & 13,280 & 5,565\\ \hline
+\end{tabular}
+\end{table}
+
+Complete weeks increased from 6.7\% to 63.3\%, a ratio of $19/2=9.5$. This exceeds the course's approximate fivefold target on that metric alone. Missing minutes decreased by 58.1\%. The small denominator magnifies the ratio. Fragmented windows deliberately stress the old full-session rule. The experiment combines changes in chunking, ordering and review, so it cannot isolate the classifier's effect. No usability study or grade outcome is claimed.
+
+\section{Testing, Recovery and Reproduction}
+All 22 automated checks passed locally on the revised dependency-free backend, including five conflicting edits and five valid edits, zero revisions, unavailable days, partial progress, invalid fields and HTTP responses. The benchmark additionally requires no hard errors on the selected schedules across all 30 cases. Browser checks exercised a repeated free-time block, rejected move, persistent preferences, focus timer and simulated API failure. Local recovery works after the client has loaded. It cannot load an uncached site during a network outage.
+
+The browser generated 15 study events with 15 display alarms following iCalendar conventions \cite{ical}. Delivery depends on the importing calendar and phone permissions. The wallpaper export is static. Neither feature supplies continuous cross-device synchronization. The demonstration uses synthetic data. Private backups should stay off public repositories.
+
+Use Node 22 or later and run \texttt{npm ci}, \texttt{node train.mjs}, \texttt{npm test} and \texttt{npm start}. The evidence directory contains per-case totals, the original API response, training output and browser observations. The test script and seeds reconstruct both comparison inputs and results.
+
+\section{Conclusion}
+Bounded revision helped recover study time in short windows while preserving protected periods. Overloaded weeks remained incomplete. The next experiment should compare search orders with chunk size held fixed and record how students respond to short sessions.
+
+\section*{Contributions and AI Disclosure}
+Carson Davis provided the original project, requested personalized availability, free time, phone features and transparent revisions, and is responsible for review and presentation. OpenAI ChatGPT/Codex assisted with system design, implementation, synthetic testing, analysis, deployment and presentation materials. No instructor keys were used.
+\begin{thebibliography}{9}
+\bibitem{chains} W. Villalobos, Y. Kumar, J. J. Li, D. Kruger and J. Marchena, Collaborative Human-AI ageNt Swarm for Conducting Scientific Research, ICDS, IARIA, pp. 8--15, 2026. \url{https://www.thinkmind.org/articles/icds_2026_1_30_10034.pdf}
+\bibitem{mid} C. Davis, StudyPilot 2.0, Kean University midterm, 2026. Original generator reproduced as \texttt{midterm.mjs} in the accompanying source archive.
+\bibitem{ical} B. Desruisseaux, Internet Calendaring and Scheduling Core Object Specification (iCalendar), RFC 5545, 2009. \url{https://www.rfc-editor.org/rfc/rfc5545}
+\end{thebibliography}
+\end{document}

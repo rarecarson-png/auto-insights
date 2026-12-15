@@ -1,0 +1,20 @@
+{
+  "name": "studypilot",
+  "version": "1.0.0",
+  "description": "Inspectable, constraint-aware study scheduling with a local fallback and synthetic benchmark",
+  "main": "server.js",
+  "scripts": {
+    "test": "node test.js",
+    "train": "node train.mjs",
+    "start": "node server.js",
+    "benchmark": "node test.js"
+  },
+  "keywords": [],
+  "author": "Carson Davis",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {},
+  "engines": {
+    "node": ">=22"
+  }
+}

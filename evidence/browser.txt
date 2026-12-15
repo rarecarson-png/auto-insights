@@ -1,0 +1,57 @@
+Trace Agent review
+Simulate API outage
+Export trace
+
+Local API · All goals met · A trained selector chooses between deadline and recovery searches. The reviewer checks each result. Names stay on this device.
+
+First pass · Draft · 50m missing
+R1 · Deadline · 0m missing ✓
+
+All remaining work fits your preferred hours and deadlines.
+
+View selected week
+What changed
+Draft · Initial plan · Kept · 50 min missing
+Deadline · Revision 1 · Kept · 50 → 0 min missing
+Agent handoffs & tool calls
+
+Expand a call to see its exact input and output. Open a revision above to see changed sessions.
+
+Intake → Planner　subtractBlocks()　16 windows
+Planner → Reviewer　searchSlots()　67 candidates checked
+Reviewer → Planner　checkConstraints()　50m missing · needs revision
+{
+  "from": "Reviewer",
+  "to": "Planner",
+  "tool": "checkConstraints",
+  "input": {
+    "round": 0,
+    "placements": 12
+  },
+  "output": {
+    "errors": [],
+    "missing"
+Weekly schedule
+Week
+Day
+Replan
+Plan approved · 12h free time protected
+Agent review (2)
+Tue
+15
+Wed
+16
+Thu
+17
+Fri
+18
+Sat
+19
+Sun
+20
+Mon
+21
+9 
+Phone exports 15 events and alarms
+Mobile width 390
+Browser errors []
