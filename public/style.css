@@ -620,3 +620,97 @@ button { touch-action: manipulation; }
   .brand { font-size: 19px !important; }
   .weekdays { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+/* Direct manipulation: schedule cards and droppable day/time targets. */
+.draggable { cursor: grab; touch-action: pan-y; }
+.draggable:active, .draggable.is-dragging { cursor: grabbing; box-shadow: 0 9px 22px #433b9c30; outline: 2px dashed var(--accent); opacity: .78; }
+.drop-calendar { position: relative; }
+.drop-target { background: #e3f8ed !important; outline: 2px dashed #198967 !important; outline-offset: -2px; }
+.drag-help { margin: 3px 0 10px; font-size: 12px; }
+.drop-slots { margin-top: 16px; padding: 14px; background: #f8f7fd; border-radius: 14px; }
+.drop-slots strong { display: block; margin-bottom: 10px; font-size: 13px; }
+.slot-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; max-height: 180px; overflow: auto; }
+.drop-slot { border: 1px dashed #c9c4da; border-radius: 9px; background: white; min-height: 41px; font-size: 12px; padding: 5px 2px; }
+.quick-chooser { display: grid; gap: 10px; padding: 12px 0; }
+.quick-chooser button { min-height: 56px; }
+.agenda-event { padding: 10px; border-radius: 12px; border: 1px solid #e4e3ef; margin-bottom: 6px; }
+@media (max-width:720px){
+  .slot-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .agenda-event { min-height: 67px; }
+  .agenda-event:before { content: '≡'; color: var(--accent); font-size: 23px; padding-right: 7px; }
+  #calendar > .row.pad .tools { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #calendar > .row.pad .tools button { font-size: 12px; }
+}
+
+/* Simplified dashboard / task view — clearly visible edit and move controls. */
+#todaytasks h2 {font-size:19px}
+#todaytasks .row {margin-bottom:8px}
+.preview-task {padding:13px 0;border-bottom:1px solid #eeedf4;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.preview-task:last-child {border-bottom:0}
+.preview-task strong {display:block;font-size:14px}
+.preview-task small {display:block;color:#77758b;margin-top:3px}
+.preview-task .tools {flex-shrink:0;gap:5px}
+.preview-task button {padding:8px;font-size:12px}
+.tasks-heading {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.tasks-heading h2 {margin:4px 0}
+#list {padding:24px}
+#list .task-card {padding:18px;margin-bottom:12px;box-shadow:none;border-color:#e9e7f2;background:#fff;border-radius:16px}
+.task-header {display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.task-header h3 {font-size:18px;margin:5px 0 2px}
+.task-header p {margin:2px 0;color:#717083}
+.task-status {font-size:12px;padding:7px 9px;border-radius:99px;white-space:nowrap;background:#e9f7ee;color:#1d8155;font-weight:700}
+.task-status.needs-time {background:#fff1df;color:#a96314}
+.task-meter {height:7px;background:#eeeef5;border-radius:99px;margin-top:14px;overflow:hidden}
+.task-meter span {display:block;height:100%;background:var(--accent);border-radius:99px}
+.task-totals {font-size:12px;margin:7px 0 14px}
+.task-actions {display:flex;flex-wrap:wrap;gap:7px}
+.task-actions button {padding:9px 11px}
+.task-sessions {margin-top:14px;border-top:1px solid #eeedf4;padding-top:10px}
+.task-sessions summary, .protected-list summary {cursor:pointer;color:var(--accent);font-weight:650;font-size:13px}
+.task-session-list {margin-top:8px}
+.task-session-row {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eeeef5;font-size:13px}
+.task-session-row button {white-space:nowrap}
+.protected-list {margin-top:12px;padding:15px;border-radius:12px;background:#f8f7fd}
+.empty-state {text-align:center;padding:40px 10px}
+.drop-slots {padding:10px 12px;margin-top:12px}
+.drop-slots summary {font-size:13px;font-weight:700;color:var(--accent);cursor:pointer}
+.drop-slots p {font-size:12px}
+#calendar .agenda-event {background:#fff;border-color:#ebe8f3}
+#calendar .agenda-event button {border-color:#dcd7f4;color:var(--accent);background:#f3f0ff;min-width:84px}
+#calendar .agenda-event strong {font-size:14px}
+@media(max-width:720px){
+  #todaytasks {order:0}
+  #focus {order:1}
+  #progress {order:2}
+  #phone {order:3}
+  .preview-task {flex-direction:column;align-items:stretch}
+  .preview-task .tools {width:100%}
+  .preview-task .tools button {flex:1;min-height:40px}
+  #list {padding:14px}
+  .tasks-heading {flex-wrap:wrap}
+  .tasks-heading button {width:100%;min-height:46px}
+  #list .task-card {padding:15px}
+  .task-header h3 {font-size:17px}
+  .task-status {font-size:11px}
+  .task-session-row {align-items:flex-start;flex-wrap:wrap}
+  #calendar .agenda-event {gap:8px}
+  #calendar .agenda-event button {min-width:88px}
+}
+
+.drag-handle {display:none}
+.extra-tools {min-width:0}
+.extra-tools summary {font-weight:700;cursor:pointer;list-style:none}
+.extra-tools summary::-webkit-details-marker {display:none}
+.extra-tools-inner {display:flex;flex-direction:column;gap:16px}
+@media(min-width:721px){ .extra-tools summary {display:none} }
+@media(max-width:720px){
+ .extra-tools {order:1;border-radius:17px;background:#fff;border:1px solid #e4e3ef;padding:0}
+ .extra-tools summary {display:block;padding:17px;color:var(--accent)}
+ .extra-tools summary:after {content:' ▾';float:right}
+ .extra-tools[open] summary:after {content:' ▴'}
+ .extra-tools-inner {padding:0 12px 12px;gap:10px}
+ .extra-tools-inner article {border-radius:12px;box-shadow:none}
+ .agenda-event:before {content:none !important}
+ .drag-handle {display:flex;align-items:center;justify-content:center;flex:0 0 35px;min-height:50px;font-size:23px;color:var(--accent);background:var(--tint);border-radius:9px;cursor:grab;touch-action:none;user-select:none}
+ .agenda-event.is-dragging {opacity:.65;outline:2px dashed var(--accent)}
+}

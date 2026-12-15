@@ -29,8 +29,8 @@
         </div>
         <div class="row quick-actions">
           <button id="settings">Availability</button
-          ><button id="block">＋ Block time</button
-          ><button id="add" class="primary">＋ Assignment</button>
+          ><button id="block">＋ Personal event</button
+          ><button id="add" class="primary">＋ Add to week</button>
         </div>
       </div>
       <div id="workspace" hidden>
@@ -38,9 +38,15 @@
           <div class="layout">
             <article id="calendar"></article>
             <aside>
-              <article id="focus"></article>
-              <article id="progress"></article>
-              <article id="phone"></article>
+              <article id="todaytasks"></article>
+              <details id="extraTools" class="extra-tools" open>
+                <summary>Focus timer, progress &amp; exports</summary>
+                <div class="extra-tools-inner">
+                  <article id="focus"></article>
+                  <article id="progress"></article>
+                  <article id="phone"></article>
+                </div>
+              </details>
             </aside>
           </div>
         </section>

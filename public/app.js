@@ -306,7 +306,7 @@ function render() {
         days(i).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
       )
       .join(" – ");
-  $("hello").textContent = "Your week, " + state.name;
+  $("hello").textContent = "Plan your week, " + state.name;
   const a = v().audit,
     items = [
       ...state.blocks.map((b, i) => ({
@@ -367,7 +367,7 @@ function render() {
     "</div>";
   state.days.forEach((d, i) => {
     grid +=
-      '<div class="col">' +
+      '<div class="col drop-calendar" data-drop-day="' + i + '" data-low="' + low + '" data-hour="' + H + '">' +
       (d.cap
         ? '<div class="shade" style="height:' +
           px(d.start) +
@@ -379,7 +379,7 @@ function render() {
       grid +=
         '<button data-act="' +
         e.act +
-        '" class="event ' +
+        '" draggable="true" data-drag="' + e.act + '" class="event draggable ' +
         e.cl +
         '" style="top:' +
         px(e.start) +
@@ -412,7 +412,7 @@ function render() {
           ),
         )
         .join("") +
-      "</div><p>" +
+      '</div><p class="drag-help">Drag an event onto another day or time below. Tap it to edit or delete.</p><p>' +
       fmt(a.load[agendaDay]) +
       " planned · " +
       fmt(state.days[agendaDay].cap) +
@@ -420,24 +420,29 @@ function render() {
       (todayItems
         .map(
           (e) =>
-            '<div class="item row"><div><strong>' +
+            '<div class="item row draggable agenda-event" draggable="true" data-drag="' + e.act + '"><span class="drag-handle" data-drag="' + e.act + '" role="button" aria-label="Drag to reschedule" tabindex="0">⠿</span><div><strong>' +
             esc(e.name) +
             "</strong><small>" +
             human(e.start) +
             " – " +
             human(e.end) +
             "</small></div>" +
-            btn(e.kind || "Study", e.act, e.cl) +
+            btn("Edit / move", e.act, "tiny") +
             "</div>",
         )
         .join("") || "<p>No sessions or commitments here.</p>") +
-      "</div>";
+      '<details class="drop-slots"><summary>Move a session to a time on '+label(agendaDay)+'</summary><p>Drag an event onto a start time, or open its edit button to choose a new time.</p><div class="slot-grid">' +
+      Array.from({length: Math.ceil((state.days[agendaDay].end-state.days[agendaDay].start)/30)}, (_,k) => {
+        const n=state.days[agendaDay].start+k*30;
+        return '<button type="button" class="drop-slot" data-drop-day="'+agendaDay+'" data-drop-time="'+n+'">'+human(n)+'</button>';
+      }).join("") + '</div></details></div>';
   }
   $("calendar").innerHTML =
     '<div class="row pad"><h2>Weekly schedule</h2><div class="tools">' +
     btn("Week", "grid", agenda ? "" : "active") +
     btn("Day", "agenda", agenda ? "active" : "") +
-    btn("Replan", "run") +
+    btn("＋ Add", "quick", "primary") +
+    btn("Auto-plan", "run") +
     '</div></div><div class="row strip ' +
     (a.missing ? "warn" : "") +
     '"><strong>' +
@@ -449,7 +454,7 @@ function render() {
     " · " +
     fmt(free) +
     " free time protected</strong>" +
-    btn("Agent review (" + output.versions.length + ")", "inspect") +
+    btn("How was this planned?", "inspect") +
     "</div>" +
     grid +
     '<div class="tools pad legend">' +
@@ -463,7 +468,7 @@ function render() {
           "</span>",
       )
       .join("") +
-    "<small>Tap a block to edit</small></div>";
+    "<small>Tip: drag an item to another day, or tap it to edit, move, and delete.</small></div>";
   const t = first(),
     total = sum(state.tasks.map((t) => t.minutes)),
     done = sum(state.tasks.map((t) => t.done));
@@ -488,7 +493,7 @@ function render() {
     " / " +
     state.tasks.length +
     " tasks done</small>" +
-    btn("View tasks", "todos", "tiny") +
+    btn("Manage tasks", "todos", "tiny") +
     "</div><p>" +
     esc(
       idx === output.bestIndex
@@ -504,50 +509,32 @@ function render() {
     btn("Lock screen", "wall") +
     btn("Calendar", "ics") +
     "</div>";
-  $("list").innerHTML =
-    '<div class="row"><h2>Assignments</h2>' +
-    btn("Add assignment", "task", "primary") +
-    "</div><p>Log progress or edit a deadline to rebalance the week.</p>" +
-    state.tasks
-      .map(
-        (t, i) =>
-          '<div class="item row"><div><strong>' +
-          esc(t.name) +
-          "</strong><small>" +
-          ["", "Low", "Normal", "High"][t.priority] +
-          " · Due " +
-          label(Math.floor(t.due / 1440)) +
-          " at " +
-          human(t.due % 1440) +
-          " · " +
-          fmt(t.done) +
-          " / " +
-          fmt(t.minutes) +
-          " done</small><br><small>" +
-          (a.left[i]
-            ? fmt(a.left[i]) + " needs time"
-            : t.done === t.minutes
-              ? "Completed"
-              : "Fully scheduled") +
-          '</small></div><div class="tools">' +
-          btn("Edit", "t:" + i) +
-          (t.done < t.minutes ? btn("Mark done", "done:" + i, "primary") : "") +
-          "</div></div>",
-      )
-      .join("") +
-    "<h3>Protected blocks</h3>" +
-    state.blocks
-      .map(
-        (b, i) =>
-          '<div class="item row"><div>' +
-          esc(b.name) +
-          " · " +
-          when(b) +
-          "</div>" +
-          btn("Edit", "b:" + i, "tiny") +
-          "</div>",
-      )
-      .join("");
+  const taskCards = state.tasks.map((t,i)=>{
+    const assigned=sessions().map((s,j)=>({...s,sessionIndex:j})).filter(s=>s.task===i);
+    const scheduled=sum(assigned.map(s=>s.end-s.start));
+    const remaining=Math.max(0,t.minutes-t.done-scheduled);
+    const pct=Math.min(100,Math.round(100*(t.done+scheduled)/Math.max(1,t.minutes)));
+    return '<article class="task-card"><div class="task-header"><div><span class="eyebrow">'+
+      (["","Low","Normal","High"][t.priority])+' priority</span><h3>'+esc(t.name)+'</h3><p>Due '+label(Math.floor(t.due/1440))+' · '+human(t.due%1440)+'</p></div>'+
+      '<span class="task-status '+(remaining?'needs-time':'ready')+'">'+(remaining?fmt(remaining)+' left':'Scheduled ✓')+'</span></div>'+
+      '<div class="task-meter"><span style="width:'+pct+'%"></span></div><p class="task-totals">'+fmt(t.done)+' done · '+fmt(scheduled)+' on calendar · '+fmt(t.minutes)+' total</p>'+
+      '<div class="task-actions">'+btn('Edit','t:'+i)+btn('＋ Add time','schedule:'+i,'primary')+
+      (t.done<t.minutes?btn('Mark done','done:'+i):'')+'</div>'+
+      '<details class="task-sessions"><summary>Study sessions ('+assigned.length+')</summary><div class="task-session-list">'+
+      (assigned.length?assigned.map(s=>'<div class="task-session-row"><span>'+when(s)+'</span>'+btn('Move / delete','s:'+s.sessionIndex,'tiny')+'</div>').join(''):'<p>No sessions yet. Tap Add time or Auto-plan.</p>')+
+      '</div></details></article>';
+  }).join('');
+  $("list").innerHTML = '<div class="tasks-heading"><div><span class="eyebrow">Your work</span><h2>Assignments</h2><p>Edit a task, schedule time, or tap a session to move or remove it. Calendar changes show here automatically.</p></div>'+btn('＋ Assignment','task','primary')+'</div>'+
+    (taskCards||'<div class="empty-state"><h3>No assignments yet</h3><p>Add your first assignment to start building a schedule.</p>'+btn('＋ Add an assignment','task','primary')+'</div>')+
+    '<details class="protected-list"><summary>Classes, work & personal time ('+state.blocks.length+')</summary><p>These events remain protected on your calendar.</p>'+
+    state.blocks.map((b,i)=>'<div class="task-session-row"><span>'+esc(b.name)+' · '+when(b)+'</span>'+btn('Edit / remove','b:'+i,'tiny')+'</div>').join('')+
+    btn('＋ Add personal event','block')+'</details>';
+  $("todaytasks").innerHTML = '<div class="row"><h2>Assignments</h2>'+btn('＋ Add','task','primary tiny')+'</div>'+
+    (state.tasks.length?state.tasks.slice(0,4).map((t,i)=>{
+      const allocated=sum(sessions().filter(s=>s.task===i).map(s=>s.end-s.start));
+      return '<div class="preview-task"><div><strong>'+esc(t.name)+'</strong><small>'+fmt(allocated)+' scheduled · '+fmt(Math.max(0,t.minutes-t.done-allocated))+' left</small></div><div class="tools">'+btn('Edit','t:'+i,'tiny')+btn('＋ Time','schedule:'+i,'tiny')+'</div></div>';
+    }).join(''):'<p>No tasks yet. Add an assignment to get started.</p>')+
+    (state.tasks.length>4?btn('See all '+state.tasks.length+' assignments','todos','tiny'):'');
   review();
   compareRounds();
   $("foot").innerHTML =
@@ -679,6 +666,7 @@ function dialog(title, html, save, submit, remove) {
   $("fields").innerHTML = html;
   $("err").textContent = "";
   $("remove").hidden = !remove;
+  $("remove").textContent = "Remove";
   $("remove").onclick = remove || null;
   $("save").textContent = save;
   $("form").onsubmit = async (e) => {
@@ -692,12 +680,59 @@ function dialog(title, html, save, submit, remove) {
   $("modal").showModal();
 }
 $("close").onclick = () => $("modal").close();
-function modify(fn) {
+function modify(fn, adjustManual) {
   const next = copy(state);
   fn(next);
   next.example = false;
+  // Preserve a student's chosen session positions across edits to names and deadlines.
+  // The reviewer still blocks invalid changes and retains the old schedule.
+  if (state.manual && adjustManual !== false) {
+    const kept = copy(sessions());
+    const aligned = typeof adjustManual === "function" ? adjustManual(kept) : kept;
+    return run(next, aligned);
+  }
   return run(next);
 }
+function manualChange(nextSessions) {
+  return run(state, nextSessions.slice().sort((a,b)=>a.day-b.day||a.start-b.start));
+}
+function relocate(type, index, day, start) {
+  if (busy || !Number.isInteger(day) || day<0 || day>6 || !Number.isInteger(start)) return;
+  if (type === "b") {
+    const b=state.blocks[index]; if(!b) return;
+    if(start<0 || start+b.end-b.start>1440) {
+      $("message").textContent="That move would go outside the day.";return;
+    }
+    if(state.blocks.some((x,i)=>i!==index && x.day===day && x.start<start+b.end-b.start && start<x.end)) {
+      $("message").textContent="That move would overlap another protected event.";return;
+    }
+    return modify(p=>{p.blocks[index]={...b,day,start,end:start+b.end-b.start};});
+  }
+  const existing=sessions()[index]; if(!existing) return;
+  const candidate=copy(sessions());
+  candidate[index]={...existing,day,start,end:start+existing.end-existing.start};
+  return manualChange(candidate);
+}
+function quickAdd() {
+  dialog("Add to your week", '<p>Choose what to add. Study sessions belong to assignments; other events protect your time.</p><div class="quick-chooser">'+
+    btn("＋ Assignment", "quick-task", "primary") + btn("＋ Class, work or personal time", "quick-block") + '</div>', "Close", ()=>$("modal").close());
+}
+function scheduleTask(i) {
+  const task=state.tasks[i];if(!task)return;
+  const used=sessions().filter(s=>s.task===i).reduce((a,s)=>a+s.end-s.start,0);
+  const remaining=task.minutes-task.done-used;
+  const duration=Math.max(1,Math.min(state.focus,remaining));
+  dialog("Schedule · "+task.name,
+    '<p>'+fmt(used)+' scheduled · '+fmt(Math.max(0,remaining))+' still needs time. Drag the new session after adding.</p>'+
+    pair(select("Day","day",agendaDay,state.days.map((_,i)=>label(i))),field("Start time","start",time(state.days[agendaDay].start),"time"))+
+    field("Minutes to add","duration",duration,"number","min=1 max=120"),"Add session",()=>{
+      if(remaining<=0)throw Error("This assignment already has enough study time. Move a session instead.");
+      const day=+get("day"),start=mins(get("start")),length=+get("duration");
+      if(!Number.isInteger(length)||length<1||length>remaining)throw Error("Minutes must fit the remaining assignment time.");
+      return manualChange([...sessions(),{task:i,day,start,end:start+length}]);
+    });
+}
+
 function editTask(i) {
   const t = state.tasks[i] || {
     name: "",
@@ -740,7 +775,7 @@ function editTask(i) {
           priority: +get("pri") + 1,
         };
       }),
-    state.tasks[i] ? () => modify((p) => p.tasks.splice(i, 1)) : null,
+    state.tasks[i] ? () => modify((p) => p.tasks.splice(i, 1), (list)=>list.filter(s=>s.task!==i).map(s=>({...s,task:s.task>i?s.task-1:s.task}))) : null,
   );
 }
 function editBlock(i) {
@@ -930,7 +965,8 @@ function editSession(i) {
         ),
         field("Start", "start", time(s.start), "time"),
       ) +
-      '<p>Reviewer checks deadlines, breaks, overlap, daily limits and your protected time.</p><div class="tools">' +
+      field("Duration (minutes)", "duration", s.end-s.start, "number", "min=1 max=120") +
+      '<p>Move or resize this session. Changes update Assignments immediately. Reviewer checks deadlines, breaks, overlaps, daily limits and protected time.</p><div class="tools">' +
       btn("Start focus", "start:" + i) +
       btn("Mark session done", "finish:" + i) +
       "</div>",
@@ -938,13 +974,12 @@ function editSession(i) {
     () => {
       const list = copy(sessions()),
         start = mins(get("start"));
-      list[i] = { ...s, day: +get("day"), start, end: start + s.end - s.start };
-      return run(
-        state,
-        list.sort((a, b) => a.day - b.day || a.start - b.start),
-      );
+      list[i] = { ...s, day: +get("day"), start, end: start + +get("duration") };
+      return manualChange(list);
     },
+    () => manualChange(sessions().filter((_, j)=>j!==i)),
   );
+  $("remove").textContent = "Delete session";
 }
 function start(i) {
   const s = sessions()[i];
@@ -956,6 +991,7 @@ function start(i) {
   };
   $("modal").close();
   tick();
+  if ($("extraTools")) $("extraTools").open = true;
   $("focus").scrollIntoView({ block: "nearest" });
 }
 function tick() {
@@ -1238,6 +1274,10 @@ async function action(key) {
     i = n === undefined ? undefined : Number(n);
   if (busy) return;
   switch (cmd) {
+    case "quick": quickAdd(); break;
+    case "quick-task": $("modal").close(); editTask(); break;
+    case "quick-block": $("modal").close(); editBlock(); break;
+    case "schedule": scheduleTask(i); break;
     case "task":
     case "t":
       editTask(i);
@@ -1269,7 +1309,9 @@ async function action(key) {
       page("week");
       break;
     case "todos":
+      // The full task list has inline actions; no dead-end screen or hidden controls.
       page("tasks");
+      requestAnimationFrame(()=>$('list').scrollIntoView({behavior:'smooth',block:'start'}));
       break;
     case "start":
       start(i);
@@ -1385,12 +1427,99 @@ async function action(key) {
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
-  if (b?.dataset.act) action(b.dataset.act);
+  if (b?.dataset.act && !suppressClick) action(b.dataset.act);
+  suppressClick = false;
   if (b?.dataset.page) page(b.dataset.page);
 });
+
+// Pointer drag works with a mouse, pen and touch; native DnD supports desktop keyboards/mice.
+let dragSource=null, pointerDrag=null, suppressClick=false;
+function dragId(el){
+  const k=el?.dataset?.drag; if(!k)return null;
+  const [type,index]=k.split(":");
+  if(!["s","b"].includes(type))return null;
+  return {type,index:+index};
+}
+function dropPosition(el, y) {
+  const day=Number(el.dataset.dropDay);
+  let start=el.dataset.dropTime!==undefined?Number(el.dataset.dropTime):null;
+  if(start===null){
+    const box=el.getBoundingClientRect();
+    const low=Number(el.dataset.low||9), hour=Number(el.dataset.hour||58);
+    start=Math.max(0,Math.round((low*60+(y-box.top)*60/hour)/15)*15);
+  }
+  return {day,start};
+}
+function highlighted(el){
+  document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+  if(el)el.classList.add('drop-target');
+}
+function targetAt(x,y) {
+  const e=document.elementFromPoint(x,y);
+  if(!e)return null;
+  const target=e.closest('[data-drop-day]');
+  if(target)return target;
+  // On mobile, dragging onto a day chip keeps the original start time.
+  const chip=e.closest('button[data-act^="day:"]');
+  return chip||null;
+}
+function place(source,target,y){
+  if(!source||!target)return;
+  if(target.dataset.act?.startsWith('day:')){
+    const day=Number(target.dataset.act.split(':')[1]);
+    const original=source.type==='s'?sessions()[source.index]:state.blocks[source.index];
+    return relocate(source.type,source.index,day,original.start);
+  }
+  const {day,start}=dropPosition(target,y);
+  return relocate(source.type,source.index,day,start);
+}
+document.addEventListener('dragstart',e=>{
+  const s=dragId(e.target.closest('[data-drag]'));
+  if(!s)return;
+  dragSource=s;
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',e.target.dataset.drag);
+});
+document.addEventListener('dragover',e=>{
+  if(!dragSource)return;
+  const target=targetAt(e.clientX,e.clientY);
+  if(target){e.preventDefault();e.dataTransfer.dropEffect='move';highlighted(target);}
+});
+document.addEventListener('drop',e=>{
+  if(!dragSource)return;
+  e.preventDefault();const target=targetAt(e.clientX,e.clientY);
+  const source=dragSource;dragSource=null;highlighted(null);place(source,target,e.clientY);
+});
+document.addEventListener('dragend',()=>{dragSource=null;highlighted(null)});
+// Touch: hold a session/card briefly then drag it onto a day or time.
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||e.button!==0)return;
+  const el=e.target.closest('.drag-handle');
+  if(!el)return;
+  const source=dragId(el);if(!source)return;
+  e.preventDefault();
+  pointerDrag={source,x:e.clientX,y:e.clientY,active:false,el:el.closest('.agenda-event') || el};
+});
+document.addEventListener('pointermove',e=>{
+  if(!pointerDrag)return;
+  const d=pointerDrag;
+  if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>12){d.active=true;d.el.classList.add('is-dragging');}
+  if(!d.active)return;
+  const target=targetAt(e.clientX,e.clientY);
+  highlighted(target);
+});
+document.addEventListener('pointerup',e=>{
+  const d=pointerDrag;pointerDrag=null;
+  if(!d)return;
+  d.el.classList.remove('is-dragging');
+  if(d.active){suppressClick=true;setTimeout(()=>{suppressClick=false},150);const target=targetAt(e.clientX,e.clientY);highlighted(null);place(d.source,target,e.clientY);}
+});
+document.addEventListener('pointercancel',()=>{if(pointerDrag)pointerDrag.el.classList.remove('is-dragging');pointerDrag=null;highlighted(null)});
+
 $("profile").onclick = $("settings").onclick = settings;
 $("block").onclick = () => editBlock();
-$("add").onclick = () => editTask();
+$("add").onclick = quickAdd;
+if ($("extraTools")) $("extraTools").open = !window.matchMedia("(max-width: 720px)").matches;
 if (!(await run(state, state.manual, !!state.approved))) {
   delete state.trace;
   await run(state);
