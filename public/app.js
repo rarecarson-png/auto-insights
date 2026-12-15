@@ -1381,15 +1381,27 @@ async function action(key) {
       break;
     case "clear-plan":
       dialog(
-        "Clear study plan?",
-        '<p>This removes <strong>all scheduled study sessions</strong> from this week. Your assignments, completed progress, availability, and personal events stay saved.</p><p>You can use Auto-plan or Add time afterward to rebuild your schedule.</p>',
-        "Yes, clear sessions",
+        "Clear your entire week?",
+        '<p>This will permanently remove <strong>all assignments, study sessions, classes, work shifts, personal events, and progress</strong> from the displayed week.</p>' +
+          '<p>Your name and scheduling preferences will be kept. Use <strong>Backup</strong> first if you want a copy of this week.</p>',
+        "Yes, clear everything",
         async () => {
+          // A full reset must change the source data, not only the generated sessions.
+          // Otherwise the UI continues displaying assignments and protected blocks.
           const next = copy(state);
+          next.tasks = [];
+          next.blocks = [];
+          next.manual = [];
+          next.approved = false;
           next.example = false;
+          delete next.trace;
           activeTimer = null;
+          agendaDay = 0;
           const ok = await run(next, [], false);
-          if (ok) $("message").textContent = "Study sessions cleared. Your assignments and personal events are still here.";
+          if (ok) {
+            page("week");
+            $("message").textContent = "Your week is clear. Add an assignment or personal event to start fresh.";
+          }
         },
       );
       break;

@@ -715,7 +715,7 @@ button { touch-action: manipulation; }
  .agenda-event.is-dragging {opacity:.65;outline:2px dashed var(--accent)}
 }
 
-/* Safe, explicit plan reset—leaves assignments and personal events intact. */
+/* Explicit full-week reset with a confirmation dialog. */
 .clear-plan { color: #b43249; background: #fff8fa; border-color: #f0c8d0; }
 .clear-plan:hover, .clear-plan:focus-visible { color: #94283e; background: #ffe8ed; }
 @media (max-width: 720px) {
