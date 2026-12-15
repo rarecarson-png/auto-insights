@@ -1,7 +1,7 @@
 # StudyPilot 3.0
 Carson Davis · Kean University · Project 2
 
-[Live Vercel app](https://studypilot-carson.vercel.app/)
+[Live Vercel app](https://studypilot-carson.vercel.app/) · [GitHub submission source](https://github.com/rarecarson-png/auto-insights/tree/studypilot-3-submission)
 
 ## Run
 Use Node 22 or later with npm. Extract the submitted ZIP and enter its StudyPilot directory, or restore the included Git bundle as shown below. When using the ZIP skip the clone step.

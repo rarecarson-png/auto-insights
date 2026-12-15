@@ -15,7 +15,7 @@ A student has 50 minutes before a quiz and a high-priority programming lab due l
 The research question is whether a feedback loop and shorter study sessions can fit more coursework into the same seven days than the single-pass midterm scheduler. A second objective is inspectability. Students should be able to verify why a revision was attempted, what it changed and whether it satisfied the constraints.
 
 \noindent\textbf{Live application:} \url{https://studypilot-carson.vercel.app/}\\
-\textbf{Source:} StudyPilot-Project.zip and StudyPilot.bundle accompany this paper. Source archive and reproduction instructions accompany this submission; a standalone GitHub repository URL is not yet verified.
+\textbf{Source:} StudyPilot-Project.zip and StudyPilot.bundle accompany this paper. \url{https://github.com/rarecarson-png/auto-insights/tree/studypilot-3-submission} (isolated submission branch); source ZIP and reproduction instructions accompany the report.
 \section{Design and Prior Work}
 CHAINS describes human oversight, structured handoffs and verifiable artifacts in collaborative research \cite{chains}. StudyPilot applies those ideas to a bounded scheduling task. It records inputs and decisions, compares candidate plans and requires human approval for calendar export. Its agents use classical search, a learned policy and rules. They share one JavaScript runtime and do not call a language model. The original StudyPilot 2.0 generator \cite{mid} scored tasks by priority, deadline proximity and fit. It ordinarily required a full focus interval unless the remaining assignment was shorter.
 
