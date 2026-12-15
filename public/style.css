@@ -714,3 +714,10 @@ button { touch-action: manipulation; }
  .drag-handle {display:flex;align-items:center;justify-content:center;flex:0 0 35px;min-height:50px;font-size:23px;color:var(--accent);background:var(--tint);border-radius:9px;cursor:grab;touch-action:none;user-select:none}
  .agenda-event.is-dragging {opacity:.65;outline:2px dashed var(--accent)}
 }
+
+/* Safe, explicit plan reset—leaves assignments and personal events intact. */
+.clear-plan { color: #b43249; background: #fff8fa; border-color: #f0c8d0; }
+.clear-plan:hover, .clear-plan:focus-visible { color: #94283e; background: #ffe8ed; }
+@media (max-width: 720px) {
+  .welcome .quick-actions #clearPlan { grid-column: 1 / -1; min-height: 44px; font-size: 14px; }
+}

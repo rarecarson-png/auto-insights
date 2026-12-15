@@ -1379,6 +1379,20 @@ async function action(key) {
     case "wall":
       downloads(cmd);
       break;
+    case "clear-plan":
+      dialog(
+        "Clear study plan?",
+        '<p>This removes <strong>all scheduled study sessions</strong> from this week. Your assignments, completed progress, availability, and personal events stay saved.</p><p>You can use Auto-plan or Add time afterward to rebuild your schedule.</p>',
+        "Yes, clear sessions",
+        async () => {
+          const next = copy(state);
+          next.example = false;
+          activeTimer = null;
+          const ok = await run(next, [], false);
+          if (ok) $("message").textContent = "Study sessions cleared. Your assignments and personal events are still here.";
+        },
+      );
+      break;
     case "fresh":
     case "demo":
       reset(cmd === "fresh");
@@ -1519,6 +1533,7 @@ document.addEventListener('pointercancel',()=>{if(pointerDrag)pointerDrag.el.cla
 $("profile").onclick = $("settings").onclick = settings;
 $("block").onclick = () => editBlock();
 $("add").onclick = quickAdd;
+$("clearPlan").onclick = () => action("clear-plan");
 if ($("extraTools")) $("extraTools").open = !window.matchMedia("(max-width: 720px)").matches;
 if (!(await run(state, state.manual, !!state.approved))) {
   delete state.trace;
