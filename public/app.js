@@ -131,7 +131,7 @@ let state,
   source = "",
   approved = false,
   activeTimer = null,
-  agenda = innerWidth < 850,
+  agenda = window.matchMedia("(max-width: 720px)").matches,
   agendaDay = 0;
 try {
   state = JSON.parse(localStorage.getItem(key));

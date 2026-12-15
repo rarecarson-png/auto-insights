@@ -13,12 +13,12 @@
       <div class="brand">
         <img src="/buddy.svg" width="44" alt="" />StudyPilot
       </div>
-      <nav>
-        <button data-page="week" class="active">My week</button
-        ><button data-page="tasks">Assignments</button
-        ><button data-page="agents">Agent review</button>
+      <nav aria-label="Main navigation">
+        <button data-page="week" class="active"><span class="nav-icon" aria-hidden="true">▦</span><span>My week</span></button
+        ><button data-page="tasks"><span class="nav-icon" aria-hidden="true">☑</span><span>Assignments</span></button
+        ><button data-page="agents"><span class="nav-icon" aria-hidden="true">◎</span><span>Agent review</span></button>
       </nav>
-      <button id="profile">My settings</button>
+      <button id="profile" aria-label="My settings">My settings</button>
     </header>
     <main>
       <div id="message" role="status"></div>
@@ -27,7 +27,7 @@
           <div class="eyebrow" id="dates"></div>
           <h1 id="hello">Planning your week…</h1>
         </div>
-        <div class="row">
+        <div class="row quick-actions">
           <button id="settings">Availability</button
           ><button id="block">＋ Block time</button
           ><button id="add" class="primary">＋ Assignment</button>
